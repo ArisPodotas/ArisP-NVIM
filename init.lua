@@ -203,6 +203,8 @@ vim.pack.add({
     -- xp for normal mode
     "https://github.com/jakewaldrip/vimscape2007.nvim",
 
+    -- Preview command live in file
+    -- "https://github.com/smjonas/live-command.nvim",
 })
 
 require("Config.Onedark") -- Needs to be up here
@@ -231,6 +233,7 @@ require('Config.Snak') -- contains dashboard, dim -- dashboard is ruined in v12
 require('Config.Netrw')
 require('Config.Triforce')
 require('Config.Runescape')
+-- require('Config.Livecomm')
 
 require("Remaps")
 require('Tabar')

@@ -1,44 +1,42 @@
 -- Important I just found out that %s works because % is the current file, '<,'>s is the equivalent for only the highlight Note no %s just s.
+-- For those curious, s just does substitute on the line, %s is the whole file since % is current file and '< is the start of the highlight, >' end of hl so....
 vim.keymap.set({ 'n', 'v' }, '<Space>', '<Nop>', { silent = true })
 
 vim.keymap.set('n', '<Esc>', ':nohlsearch<CR>')
-vim.keymap.set("n", "<leader><CR>", "i<CR><C-c>", { desc = 'Adds a newline at behind the cursor' })
+-- vim.keymap.set("n", "<leader><CR>", "i<CR><C-c>", { desc = 'Adds a newline at behind the cursor' })
 vim.keymap.set("n", "<BS>", "hx", { desc = 'Works like backspace' })
 
-
 -- Keymaps that will most likely remain uncahnged forever
-vim.keymap.set("n", "-", vim.cmd.Ex, { desc = 'Return to [Ex]plorer' })
-vim.keymap.set("n", "<leader>H", ':cd ~<CR>', { desc = 'Returns to [H]ome directory' })
+-- One was ironically edited and the other removed
+vim.keymap.set("n", "-", vim.cmd.Ex, { desc = 'Return to explorer' })
+-- vim.keymap.set("n", "<leader>H", ':cd ~<CR>', { desc = 'Returns to home directory' })
 
 -- Sec Terminal
 -- Terminal exit
 vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { desc = 'Makes escape return to normal mode in the terminal' })
-
--- Makes the terminal a little more vimy
 -- vim.keymap.set({"n", "v"}, ":", ":<C-f>i", { desc = 'Always opens the terminal in vim mode' })
 vim.keymap.set("c", "<C-j>", "<Down>", {desc = "Prev command"})
 vim.keymap.set("c", "<C-k>", "<Up>", {desc = "Next command"})
 vim.keymap.set("c", "<C-h>", "<Left>", {desc = "Move left in command"})
 vim.keymap.set("c", "<C-l>", "<Right>", {desc = "Move right in command"})
-
-vim.keymap.set("n", "<leader>te", "iexit<CR>", { desc = '[E]xit [T]erminal' })
 vim.keymap.set("n", "<leader>tt", function()
-  vim.cmd.tabnew()
-  vim.cmd.terminal()
-end, { desc = 'Opens the [T]erminal in a new tab' })
+    vim.cmd('$tabnew')
+    vim.cmd.terminal()
+end, { desc = 'Opens the terminal in a new tab' })
 
 -- Sec Tabs
-vim.keymap.set("n", "<A-t>", function()
-    vim.cmd('tab split')
-    vim.cmd.Ex()
-end, { desc = 'Opens a new vim [T]ab' })
-vim.keymap.set("n", "<leader>to", '<Cmd>tab split<CR>', { desc = 'Opens current view in another tab' })
+vim.keymap.set("n", "<A-t>", '<Cmd>tab split<CR>', { desc = 'Opens current view in another tab' })
 
 -- Sec Thanks prime
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = 'Move highlighted lines down' })
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = 'Move highlighted lines up' })
-vim.keymap.set("n", "<leader>rr", ":%s/\\<<C-r><C-w>\\>/<C-r><C-w>/gI<left><left><left>", { desc = 'find and [R]eplace {x} under cursor' })
-vim.keymap.set("x", "<leader>P", "\"_dP", { desc = '[P]aste over highlighted without replacing buffer' })
+-- vim.keymap.set("n", "<leader>rr", ":<C-f>i%s/\\<<C-r><C-w>\\>/<C-r><C-w>/gI<left><left><left>", { desc = 'find and [R]eplace {x} under cursor' })
+-- vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = 'Center screen after half page jump' })
+-- vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = 'Center screen after half page jump' })
+-- vim.keymap.set("n", "{", "{zz", { desc = 'Center screen after code block jump' })
+-- vim.keymap.set("n", "}", "}zz", { desc = 'Center screen after code block jump' })
+-- vim.keymap.set("n", "n", "nzz", { desc = 'Center screen after next jump' })
+-- vim.keymap.set("n", "N", "Nzz", { desc = 'Center screen after Next jump' })
 
 -- Sec Change directory
 vim.keymap.set("n", "<leader>o", function()
@@ -53,13 +51,7 @@ vim.keymap.set("n", "<leader>o", function()
     end
 end, { desc = "Changes directory to current view" })
 
--- Sec Remapping page jumps to center screen
-vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = 'Center screen after half page jump' })
-vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = 'Center screen after half page jump' })
-vim.keymap.set("n", "{", "{zz", { desc = 'Center screen after code block jump' })
-vim.keymap.set("n", "}", "}zz", { desc = 'Center screen after code block jump' })
-vim.keymap.set("n", "n", "nzzzv", { desc = 'Center screen after [n]ext jump' })
-vim.keymap.set("n", "N", "Nzzzv", { desc = 'Center screen after [N]ext jump' })
+vim.keymap.set('n', 'zz', 'z=1', {desc = 'Fix spelling', buffer = true})
 
 -- highlight search stuff
 require('hlslens').setup()
@@ -78,7 +70,7 @@ vim.keymap.set("n", "zj", vim.cmd.w, { desc = '[S]ave' })
 vim.keymap.set("n", "zk", vim.cmd.q, { desc = '[Q]uits' })
 
 -- Sec source file
-vim.keymap.set('n', '<C-s>', ':source %<CR>', { desc = '[S]ource file' })
+-- vim.keymap.set('n', '<C-s>', ':source %<CR>', { desc = '[S]ource file' })
 
 -- Sec Tree sitter parser
 vim.keymap.set("n", "<leader>`", vim.cmd.InspectTree, { desc = "Tree sitter parser pane" })
@@ -213,7 +205,7 @@ vim.keymap.set({ 'n', 'x', 'o' }, 'gKl', function()
 end, { desc = 'Previous Loop End' })
 
 -- Sec buffers
---
+
 -- Simple MRU buffer history
 local history = {}
 local pos = 0

@@ -109,7 +109,7 @@ vim.opt.cursorline = true
 
 -- vim.opt.cursorlineopt = {'line', 'number'}
 
-vim.opt.spell = false
+vim.opt.spell = true
 
 -- if performing an operation that would fail due to unsaved changes in the buffer (like `:q`),
 -- instead raise a dialog asking if you wish to save the current file(s)
@@ -125,3 +125,7 @@ vim.o.syntax = 'on'
 -- Lua for Windows
 
 -- vim.g.netrw_browsex_viewer = "opera"
+
+vim.opt.modeline = false
+vim.opt.modelineexpr = false
+vim.opt.exrc = false
