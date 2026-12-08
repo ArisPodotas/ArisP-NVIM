@@ -26,6 +26,8 @@ end, { desc = 'Opens the terminal in a new tab' })
 
 -- Sec Tabs
 vim.keymap.set("n", "<A-t>", '<Cmd>tab split<CR>', { desc = 'Opens current view in another tab' })
+vim.keymap.set("n", "<C-Tab>", 'gt', { desc = 'Cycle tabs' })
+vim.keymap.set("n", "<C-S-Tab>", 'gT', { desc = 'Cycle tabs backwards' })
 
 -- Sec Thanks prime
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = 'Move highlighted lines down' })
